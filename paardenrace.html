@@ -238,14 +238,15 @@ body.shw :is(#balk,#kop){display:none!important}body.shw #main,body.eind #main{p
 #ph .al{display:grid;gap:7px}#ph .al label{display:grid;grid-template-columns:34px 1fr;align-items:center;font-weight:700;font-size:20px}#ph .al input{padding:10px 12px;font-size:19px}#ph .alk{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}#ph .alk button{min-height:46px;padding:4px 12px;font-size:17px;background:#e0344f}#ph .alk button.ok{background:#1fb866}
 .alb{display:flex;flex-wrap:wrap;gap:6px}.alb :is(b,button){font:600 clamp(14px,1.25vw,22px)/1.2 Fredoka;padding:4px 11px;min-height:0;border-radius:99px;background:#e0344f;color:#fff;border:0;box-shadow:none}.alb .ok{background:#1fb866}.alr{display:grid;gap:9px;margin-top:12px;text-align:left}.alr>div{display:grid;grid-template-columns:minmax(150px,21%) 1fr auto;gap:14px;align-items:center;border-left:9px solid var(--c);background:#ffffff12;border-radius:12px;padding:7px 14px;font-weight:700;font-size:clamp(17px,1.6vw,28px)}.alr>div>b{font-size:1.3em;color:var(--g);white-space:nowrap}
 
-/* mini-baan: alleen als niet iedereen in beeld past */
-#mini{position:fixed;left:34vw;top:14px;width:56vw;transform:translateY(-140%);opacity:0;transition:transform .5s,opacity .5s;background:#140c33e6;border:2px solid #ffffff40;border-radius:18px;padding:7px 10px;pointer-events:none}
-#mini.aan{transform:none;opacity:1}body:has(#kaart:not(:empty)) #mini{display:none}
-#mini .mk{position:absolute;top:3px;bottom:3px;border:2px solid #ffd23f;border-radius:14px;background:#ffd23f1f}
-#mini .mb{position:relative;height:clamp(20px,3vh,32px)}#mini em{position:absolute;left:0;top:50%;height:6px;margin-top:-3px;border-radius:9px;background:var(--c)}
-#mini .mp{position:absolute;top:0;height:100%;display:flex;align-items:center;gap:4px;margin-left:calc(clamp(20px,3vh,32px)/-2);text-decoration:none}
-#mini img{height:100%;width:clamp(20px,3vh,32px);object-fit:cover;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff}#mini s{text-decoration:none;font-weight:700;font-size:clamp(14px,2vh,20px);color:#fff}
-body:has(#mini.aan) #toast{top:calc(12vh + 44px)}
+/* mini-baan: midden boven, vier banen zoals op het bord; alleen als niet iedereen in beeld past */
+#mini{--h:clamp(15px,2.35vh,27px);position:fixed;left:33.5vw;right:33.5vw;top:14px;display:grid;gap:3px;background:#140d38d9;border:2px solid #ffd23f88;border-radius:18px;padding:9px 12px;pointer-events:none;opacity:0;transform:translateY(-40px) scale(.94);transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .45s}
+#mini.aan{transform:none;opacity:1}body:has(#kaart:not(:empty)) #mini{opacity:0;transform:translateY(-40px) scale(.94)}
+#mini .mb{position:relative;height:var(--h);border-radius:99px;background:color-mix(in srgb,var(--c) 24%,#0d0828)}
+#mini em{position:absolute;inset:0;border-radius:99px;clip-path:inset(0 round 99px);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 45%,#0d0828),var(--c));transform-origin:0 50%}
+#mini span{position:absolute;left:0;top:50%}#mini img{display:block;width:calc(var(--h)*1.24);height:calc(var(--h)*1.24);margin-left:calc(var(--h)*-.62);object-fit:cover;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff,0 2px 8px #0009;transition:filter .5s}
+/* melding: verborgen is ook echt weg; met de mini-baan erboven zakt hij eronder */
+#toast{width:max-content;max-width:94vw;visibility:hidden;transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .25s,visibility 0s .4s;opacity:0}#toast.on{visibility:visible;opacity:1;transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .15s}
+body:has(#mini.aan):not(:has(#kaart:not(:empty))) #toast{top:calc(4*clamp(15px,2.35vh,27px) + 58px)}
 body:has(#mini.aan) #tst{top:auto;bottom:calc(130px + 3vh);left:18px;right:auto;transform:none}
 </style>
 </head><body>
@@ -2780,7 +2781,7 @@ ul.onpointerup=ul.onpointercancel=()=>{if(d)d.classList.remove('drag');d=null}}
 const Baan=(()=>{
 THREE.ColorManagement.enabled=true;if('legacyMode'in THREE.ColorManagement)THREE.ColorManagement.legacyMode=false;
 const T=THREE,RIJ=1.7,BR=2.3,VOOR=64,ACHTER=14,TOT=VOOR+ACHTER,STAD=20*RIJ;
-let schok=0,R=null,H=[],mode='lobby',base=1e9,t0=performance.now(),cp=null,cl=null,klaarCb=null,skip=120,ft=[],eindW=[];
+let dz=null,schok=0,R=null,H=[],mode='lobby',base=1e9,t0=performance.now(),cp=null,cl=null,klaarCb=null,skip=120,ft=[],eindW=[];
 const std=o=>new T.MeshStandardMaterial(o),lx=j=>(j-1.5)*BR;
 function tex(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t}
 function mesh(g,m,x=0,y=0,z=0,sh=1){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=!!sh;return o}
@@ -3005,7 +3006,7 @@ function tik(){requestAnimationFrame(tik);if(!R||document.hidden||slaapt||filmt)
   if(h.pop>0)h.pop-=dt;const m=h.mt;if(m){m.position.y=mode==='lobby'?.62:.3;m.scale.setScalar(.95*(1+Math.sin(Math.max(0,h.pop||0)*Math.PI*4)*.35));m.rotation.y=Math.atan2(R.cm.position.x-h.g.position.x,R.cm.position.z-h.g.position.z);m.rotation.z=Math.sin(t*(g?13:1.6)+j*2)*(g?.16:.07);const u=m.userData;u.ar.forEach((a,i)=>a.rotation.z=(i?1:-1)*(.15+Math.sin(t*(g||juich?15:2.6)+i+j)*(g||juich?.5:.22)));u.og.forEach((p,i)=>{p.position.x=Math.sin(t*(g?17:1.9)+i*2.5+j*2)*.05;p.position.y=Math.cos(t*(g?21:1.4)+i+j)*.05});u.mo.scale.y=.5+Math.abs(Math.sin(t*(g||juich?9:1.2)+j))*.9}
   h.lijf.rotation.z=g?Math.sin(t*8)*.07:Math.sin(t*.9+j*1.7)*.06;h.ring.scale.setScalar(1+Math.sin(t*3+j)*.05);h.ring.position.y=.03});
  H.forEach((h,j)=>{if(h.tol>0){h.tol-=dt;const k=1-Math.max(0,h.tol)/1.15;h.g.rotation.y=k*Math.PI*4;h.g.position.y=.12+Math.sin(k*Math.PI)*2.1;h.lijf.rotation.z=Math.sin(k*Math.PI*3)*.5;if(h.tol<=0){h.g.rotation.y=0;h.g.position.y=.12;plons(j)}}if(h.aur){h.aur.rotation.y=t*.8;h.aur.children[4].material.opacity=.7+Math.sin(t*3)*.25;if(mode!=='lobby'&&Math.random()<dt*2.2)knalKlein(h.g.position.x,h.g.position.y+3.1*h.g.scale.y,h.g.position.z)}});
- taxiTik(dt,t,ruw);if(TX)bezig=true;if(SH)showTik(dt,t);mini();
+ taxiTik(dt,t,ruw);if(TX)bezig=true;if(SH)showTik(dt,t);mini(dt);
  if(!bezig&&klaarCb){const f=klaarCb;klaarCb=null;hergroep();if(klaarNu)try{klaarNu()}catch(e){}klaarNu=null;setTimeout(f,550)}
  /* camera */
  const P=H.map(h=>h.pos),mx=Math.max(...P),doel=new T.Vector3(),kijk=new T.Vector3();
@@ -3018,7 +3019,7 @@ function tik(){requestAnimationFrame(tik);if(!R||document.hidden||slaapt||filmt)
  if(TX){const q=TX,s=R.gr1||1,h=H[q.j],vol=q.t>2.2&&q.p!=null,z=-(vol?Math.min(q.p,q.naar+1):q.van)*RIJ,x=vol&&q.t<2.7+q.duur+1.05?q.x:lx(q.j);doel.set(x*.42+1.6,4.9*s,z+10.5*s);kijk.set(x*.6,1.5*s,z-4)}
  if(SH)showCam(doel,kijk);
  const fg=SH?SH.fog:Math.max(34,mode==='volg'&&camK?cp?cp.z+mx*RIJ+14:0:0);R.sc.fog.near=fg;R.sc.fog.far=fg+66;
- if(!cp){cp=doel.clone();cl=kijk.clone()}const f=1-Math.exp(-dt*(TX?3.6:bezig?3.2:1.9));if(SH&&(SH.k!=='bezem'||!SH.eerste)){SH.eerste=1;cp.copy(doel);cl.copy(kijk)}else{const f2=SH?1-Math.exp(-dt*7):f;cp.lerp(doel,f2);cl.lerp(kijk,f2)}R.cm.position.copy(cp);R.cm.lookAt(cl);if(SH&&SH.rol)R.cm.rotateZ(SH.rol);if(schok>0){schok-=dt;R.cm.position.x+=(Math.random()-.5)*schok*.7;R.cm.position.y+=(Math.random()-.5)*schok*.7}
+ if(!cp){cp=doel.clone();cl=kijk.clone();dz=null}const f=1-Math.exp(-dt*(TX?3.6:bezig?3.2:1.9));if(SH&&(SH.k!=='bezem'||!SH.eerste)){SH.eerste=1;cp.copy(doel);cl.copy(kijk)}else{const f2=SH?1-Math.exp(-dt*7):f;if(SH||TX||mode!=='volg'){cp.lerp(doel,f2);cl.lerp(kijk,f2);dz=null}else{/* dubbel gedempt: de camera trekt zacht op en remt zacht af */if(!dz)dz=[cp.clone(),cl.clone()];const f3=1-Math.exp(-dt*(bezig?5.5:3.4));dz[0].lerp(doel,f3);dz[1].lerp(kijk,f3);cp.lerp(dz[0],f3);cl.lerp(dz[1],f3)}}R.cm.position.copy(cp);R.cm.lookAt(cl);if(SH&&SH.rol)R.cm.rotateZ(SH.rol);if(schok>0){schok-=dt;R.cm.position.x+=(Math.random()-.5)*schok*.7;R.cm.position.y+=(Math.random()-.5)*schok*.7}
  rijen(SH?SH.base:-cp.z/RIJ);const cz=SH?SH.cz:cp.z;R.blok.forEach(g=>{const p=g.userData.p,s=mode==='lobby'||mode==='eind'?1:Math.min(1,Math.max(0,((-mx*RIJ-g.position.z)/RIJ-1.2)/2));p.position.y=0;p.scale.setScalar(Math.max(.001,s));p.visible=s>.01&&g.userData.k===0});
  /* lichtgolf over de randen van de vakjes */if((R.tel=(R.tel||0)+1)%2)R.teg.forEach((im,j)=>{const a=im.instanceColor.array,k=R.kk||(R.kk=kl0.map(c=>new T.Color(c)));for(let i=0;i<TOT;i++){const w=.72+.75*Math.pow(.5+.5*Math.sin(i*.42-t*(bezig?9:3)+j*.7),3);a[i*3]=k[j].r*w+.12*(w-.7);a[i*3+1]=k[j].g*w+.12*(w-.7);a[i*3+2]=k[j].b*w+.12*(w-.7)}im.instanceColor.needsUpdate=true});
  R.sun.position.set(-12,24,cz+2);R.sun.target.position.set(0,0,cz-14);R.st.position.z=cz;const vooruit=cl.z<cz?1:-1;R.skv.position.z=(SH?cp.z:cz)-vooruit*96;R.skv.rotation.y=vooruit>0?0:Math.PI;R.sk.forEach((m,i)=>{m.position.z=cz;m.material.map.offset.x=(i?-1:1)*cz*.0035});
@@ -3126,16 +3127,18 @@ function showTik(dt,t){if(SH.k!=='bezem')herstel();else H.forEach((h,j)=>{if(!(h
 function showCam(D,K){if(SH.k==='start')startCam(D,K);else if(SH.k==='eind')eindCam(D,K);else bezemCam(D,K)}
 
 /* ================= KOPGROEP + MINI-BAAN (keuze Timo 30 dec, i.p.v. gesplitst beeld) =================
- Alleen bij een storend groot gat volgt de camera de kopgroep. KG = banen in beeld. De mini-baan laat dan live zien waar alle vier staan.
- Rijdt er niemand uit de kopgroep, dan gaat de camera voor die rit mee met de paarden die wel rijden */
-let KG=[0,1,2,3],MB=null;const HEEL=12,NAUW=8;/* tot en met zoveel stappen tussen eerste en laatste staat iedereen in beeld (= grens van de bezemwagen); daarboven alleen wie binnen NAUW stappen van de koploper staat */
-const kopg=(P,J=[0,1,2,3])=>{const S=[...J].sort((a,b)=>P[b]-P[a]);const g=P[S[0]]-P[S[S.length-1]]<=HEEL&&S.length>3?HEEL:NAUW;return S.filter(j=>P[S[0]]-P[j]<=g).sort()};
+ KG = banen in beeld. Tot en met HEEL stappen tussen eerste en laatste staat iedereen in beeld, daarboven alleen wie binnen NAUW stappen van de koploper staat;
+ de mini-baan laat dan live zien waar alle vier staan. Rijdt er niemand uit de kopgroep, dan gaat de camera voor die rit mee met de paarden die wel rijden */
+let KG=[0,1,2,3],MB=null;const HEEL=8,NAUW=6;
+const kopg=(P,J=[0,1,2,3])=>{const S=[...J].sort((a,b)=>P[b]-P[a]),g=P[S[0]]-P[S[S.length-1]]<=HEEL&&S.length>3?HEEL:NAUW;return S.filter(j=>P[S[0]]-P[j]<=g).sort()};
 function groepeer(P,van){KG=kopg(P);if(van){const L=[0,1,2,3].filter(j=>P[j]!==van[j]);if(L.length&&!L.some(j=>KG.includes(j)))KG=kopg(P,L);MB=[Math.min(...van),Math.max(...P)]}else MB=[Math.min(...P),Math.max(...P)]}
 function hergroep(){const P=H.map(h=>h.pos);AZ=0;groepeer(P);hoek=besteHoek([P])}
-let mE=null,mS='';
-function mini(){const P=H.map(h=>h.pos),aan=mode==='volg'&&!SH&&!TX&&KG.length<4&&MB;if(!mE){if(!aan)return;mE=document.createElement('div');mE.id='mini';mE.innerHTML='<div class="mk"></div>'+H.map((h,j)=>`<div class="mb" style="--c:${kl0[j]}"><em></em><span class="mp"><img alt=""><s></s></span></div>`).join('');$('nls').append(mE)}
- mE.classList.toggle('aan',!!aan);if(!aan)return;const s=P.map(p=>p.toFixed(2))+'|'+KG+'|'+MB+H.map(h=>h.wie);if(s===mS)return;mS=s;const mx=Math.max(...P),lo=MB[0],br=Math.max(1,MB[1]-lo),x=p=>6+(p-lo)/br*84,K=KG.map(j=>x(P[j])),k=mE.firstChild;k.style.left=Math.min(...K)-4+'%';k.style.right=100-Math.max(...K)-9+'%';
- H.forEach((h,j)=>{const e=mE.children[j+1],u=e.children[1],im=u.firstChild,b=u.lastChild,n=Math.round(mx-P[j]),f=h.wie==null?'':FOTO[h.wie]||'';e.firstChild.style.width=u.style.left=x(P[j])+'%';if(im._f!==f){im._f=f;im.src=f;im.style.display=f?'':'none'}const t=n?'-'+n:'1e';if(b.textContent!==t)b.textContent=t})}
+/* de mini-baan glijdt zelf na: ook de schaal verandert vloeiend */
+let mE=null,mV=null,mB=0,mS='';
+function mini(dt){const aan=mode==='volg'&&!SH&&!TX&&KG.length<4&&MB;if(!mE){if(!aan)return;mE=document.createElement('div');mE.id='mini';mE.innerHTML=H.map((h,j)=>`<div class="mb" style="--c:${kl0[j]}"><em></em><span><img alt=""></span></div>`).join('');$('nls').append(mE)}
+ if(mE._a!==!!aan){mE._a=!!aan;mE.classList.toggle('aan',mE._a);if(aan)mV=null,mB=mE.firstChild.clientWidth}if(!aan)return;
+ const br=Math.max(HEEL,MB[1]-MB[0]),X=H.map(h=>Math.min(1,Math.max(0,1-(MB[1]-h.pos)/br))),k=1-Math.exp(-dt*7);if(!mV)mV=X;else mV=mV.map((v,j)=>Math.abs(X[j]-v)<.0005?X[j]:v+(X[j]-v)*k);if(mE._w!==R.W){mE._w=R.W;mB=mE.firstChild.clientWidth}
+ const s=mV.map(v=>v.toFixed(4))+'|'+KG+mB+H.map(h=>h.wie);if(s===mS)return;mS=s;H.forEach((h,j)=>{const e=mE.children[j],u=e.lastChild,im=u.firstChild,f=h.wie==null?'':FOTO[h.wie]||'',r=e.clientHeight*.62,x=r+mV[j]*(mB-2*r);e.classList.toggle('uit',!KG.includes(j));u.style.transform=`translate(${x.toFixed(1)}px,-50%)`;e.firstChild.style.transform=`scaleX(${(x/Math.max(1,mB)).toFixed(4)})`;if(im._f!==f){im._f=f;im.src=f;im.style.visibility=f?'':'hidden'}})}
 
 const API={init,ruiter,fotos,wind,vuurwerk,schud(){schok=.5},modus(m,w){showStop();mode=m;eindW=w||[];if(m==='eind'&&eindW.length)show('eind',{W:eindW,af:30})},
  /* de drie shows; TS, TF en TB = tijden, show.js gebruikt dezelfde */startshow(){mode='lobby';return show('start')},finale(w){mode='eind';eindW=w;return show('eind',{W:w})},showStop,
@@ -3618,17 +3621,18 @@ function eind(kort){const w=[0,1,2,3].filter(j=>plek(j)===1);showWeg();zet('eind
 function finaleKlaar(){showWeg();finKlaar=finMz=true;if(G.fase==='eind'){Baan.vuurwerk(10);teken()}}
 
 /* ---- BEZEMWAGEN: iemand meer dan GAT stappen achter de koploper? Dan mogen de achterblijvers een bak trekken voor een zetje.
- Eerlijk verdeeld: het hele veld krimpt in dezelfde verhouding (grootste gat wordt 2/3 van GAT). Wie verder achter ligt krijgt dus meer, maar de onderlinge afstanden blijven kloppen.
- Omdat het gat ruim onder de grens komt, staat de wagen er niet elke vraag */
+ Bewust zuinig (wens Timo 30 dec: een bak moet een afweging blijven): een kwart van de achterstand, minimaal 2 en maximaal 4 stappen. De volgorde blijft gelijk en niemand komt op slag bij de kop.
+ Omdat het gat dus blijft bestaan, komt de wagen hooguit eens per BZOM vragen */
 let GAT=store.get('pr-gat');if(!Number.isInteger(GAT))GAT=12;
-function bzPlan(){if(!GAT)return[];const mx=Math.max(...G.teams.map(t=>t.pos)),d=G.teams.map(t=>mx-t.pos),dm=Math.max(...d);if(dm<=GAT)return[];const f=Math.ceil(GAT*2/3)/dm,L=[];let vd=-1,vn=-1;
- [0,1,2,3].sort((a,b)=>d[a]-d[b]).forEach(j=>{let n=d[j]===vd?vn:Math.max(Math.round(d[j]*f),vn+(vd<0?0:1));if(d[j]-n<2)n=d[j];vd=d[j];vn=n;if(n<d[j])L.push({j,van:G.teams[j].pos,naar:mx-n})});return L}
-function bezemStart(P){const L=P||bzPlan();if(!L.length)return false;G.bz={L,bak:{}};if(G.bots||TST)L.forEach(l=>{if(!K.aantal(l.j))G.bz.bak[l.j]=true});zet('bezem');snd(s=>s.z(['E5','C5'],0,.2,.05));return true}
+const BZOM=3,vrTel=()=>V.slice(0,G.r).reduce((a,r)=>a+r.v.length,0)+G.q;
+function bzPlan(){if(!GAT)return[];const mx=Math.max(...G.teams.map(t=>t.pos)),d=G.teams.map(t=>mx-t.pos);if(Math.max(...d)<=GAT)return[];const L=[];let vd=-1,vn=-1;
+ [0,1,2,3].sort((a,b)=>d[a]-d[b]).forEach(j=>{const g=Math.min(4,Math.round(d[j]/4)),n=d[j]===vd?vn:Math.max(d[j]-(g<2?0:g),vn+1);vd=d[j];vn=n;if(d[j]-n>1)L.push({j,van:G.teams[j].pos,naar:mx-n});else vn=d[j]});return L}
+function bezemStart(P){if(!TST&&G.bq!=null&&vrTel()-G.bq<BZOM)return false;const L=P||bzPlan();if(!L.length)return false;G.bz={L,bak:{}};G.bq=vrTel();if(G.bots||TST)L.forEach(l=>{if(!K.aantal(l.j))G.bz.bak[l.j]=true});zet('bezem');snd(s=>s.z(['E5','C5'],0,.2,.05));return true}
 function bezemRit(){const B=G.bz,L=B.L.filter(l=>B.bak[l.j]);G.bz=null;const na=()=>{bezig=bzNu=false;G.fase='baan';G.sid++;bew();teken()};if(!L.length){na();return toast('🧹 Niemand wil een bak? Dan rijdt de bezemwagen door.',3600)}
  const G0=G,kop=kopl();bezig=bzNu=true;G.fase='baan';L.forEach(l=>G.teams[l.j].pos=l.naar);G.sid++;bew();teken();const D=Baan.bezemDuur(L),A=Baan.TB.aan;
  snd(s=>{s.glij(80,115,0,A,.045,'triangle');s.glij(115,125,A,D,.035,'triangle');for(let t=A;t<A+D;t+=.45)s.r(t,2400,.022,.8)});
  Baan.bezem(L,(e,j)=>{if(e==='raak'){snd(s=>s.plop(0,320,.08))}if(e==='los'){snd(s=>{s.z(['G5','C6'],0,.1,.05)});const l=L.find(l=>l.j===j),i=document.createElement('i');i.textContent='+'+(l.naar-l.van);$('nl'+j).append(i);setTimeout(()=>i.remove(),2400)}}).then(()=>{if(G!==G0){bzNu=false;return}na();if(kopl()!==kop&&kopl()>=0)Baan.vuurwerk(4)})}
-const bezemKaart=()=>{const B=G.bz;return`<div class="bzk"><h2>🧹 De bezemwagen staat klaar!</h2><p class="sub2">Te ver achterop? Trek een bak en hij veegt je naar voren.</p><div class="bzr">${B.L.slice().reverse().map(l=>`<div class="${B.bak[l.j]?'ja':''}" style="--c:${KL[l.j]}">${fig(l.j)}<span>${esc(G.teams[l.j].n)}<small>nu op ${l.van}, straks op ${l.naar}</small></span><span class="st">+${l.naar-l.van}</span><span class="bk">${B.bak[l.j]?'🍺 Gebakt!':'Bak? 🍺'}</span></div>`).join('')}</div></div>`};
+const bezemKaart=()=>{const B=G.bz;return`<div class="bzk"><h2>🧹 De bezemwagen staat klaar!</h2><p class="sub2">Is een bak een paar stappen waard? Jullie keuze.</p><div class="bzr">${B.L.slice().reverse().map(l=>`<div class="${B.bak[l.j]?'ja':''}" style="--c:${KL[l.j]}">${fig(l.j)}<span>${esc(G.teams[l.j].n)}<small>nu op ${l.van}, straks op ${l.naar}</small></span><span class="st">+${l.naar-l.van}</span><span class="bk">${B.bak[l.j]?'🍺 Gebakt!':'Bak? 🍺'}</span></div>`).join('')}</div></div>`};
 
 /* ---- VRAAG MET EEN HELE LIJST (ALLEMAAL): typen tijdens het liedje, elke 2 goede = 1 stap ----
  v.o = 'Naam = ook goed = ook goed'. G.kl[j][telefoon] = wat er al getypt staat, G.al[j] = goed/fout per antwoord */
