@@ -187,7 +187,7 @@ body.pres #tools{opacity:0;transition:opacity .3s}body.pres #tools:hover{opacity
 /* de onthulling: valluiken */
 #dia.val{--dbg:radial-gradient(ellipse at 50% 90%,#3a1530,#0d0616 70%)}#dia .gord{top:-60px;width:460px;height:1020px;background:repeating-linear-gradient(90deg,#7a0f22 0 26px,#a3172f 26px 52px,#8c1226 52px 78px);box-shadow:0 0 50px #000}#dia .capt{top:44px;left:0;right:0;font-size:60px;font-weight:700;text-shadow:0 4px 14px #000;min-height:80px}#dia .capt b{color:#ffd23f}
 #dia .vk{top:0;width:330px;height:900px;transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .5s}#dia .vk .spot{position:absolute;left:-60px;top:-40px;width:450px;height:860px;background:linear-gradient(#fff9,#fff2 70%,#fff1);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:0;transition:opacity .16s}#dia .vk.aan .spot{opacity:.55}
-#dia .vk .kt{position:absolute;left:30px;top:170px;width:270px;height:270px;perspective:900px}#dia .vk .kt>div{position:absolute;inset:0;border-radius:24px;border:8px solid var(--c);backface-visibility:hidden;transition:transform .7s cubic-bezier(.4,1.4,.5,1);display:grid;place-items:center;overflow:hidden}#dia .vk .kt .vr{background:repeating-linear-gradient(45deg,#1c1250 0 20px,#251a68 20px 40px);font-size:170px;font-weight:700;color:var(--c)}#dia .vk .kt .ac{background:#fff;color:#20183f;transform:rotateY(180deg);font-size:74px;font-weight:700;line-height:1}#dia .vk .kt .ac img{width:100%;height:100%;object-fit:contain}#dia .vk .kt .ac small{display:block;font-size:28px;font-weight:600;margin-top:10px}#dia .vk.om .vr{transform:rotateY(-180deg)}#dia .vk.om .ac{transform:none}#dia .vk .lab{position:absolute;left:0;right:0;top:452px;font-size:40px;font-weight:700;opacity:0;text-shadow:0 3px 8px #000}#dia .vk.om .lab{opacity:1;animation:dop .4s cubic-bezier(.3,1.8,.5,1)}
+#dia .vk .kt{position:absolute;left:30px;top:170px;width:270px;height:270px;perspective:900px}#dia .vk .kt>div{position:absolute;inset:0;border-radius:24px;border:8px solid var(--c);backface-visibility:hidden;transition:transform .7s cubic-bezier(.4,1.4,.5,1);display:grid;place-items:center;overflow:hidden}#dia .vk .kt .vr{background:repeating-linear-gradient(45deg,#1c1250 0 20px,#251a68 20px 40px);font-size:170px;font-weight:700;color:var(--c)}#dia .vk .kt .ac{background:#fff;color:#20183f;transform:rotateY(180deg);font-size:74px;font-weight:700;line-height:1}#dia .vk .kt .ac span{white-space:nowrap}#dia .vk .kt .ac img{width:100%;height:100%;object-fit:contain}#dia .vk .kt .ac small{display:block;font-size:28px;font-weight:600;margin-top:10px}#dia .vk.om .vr{transform:rotateY(-180deg)}#dia .vk.om .ac{transform:none}#dia .vk .lab{position:absolute;left:0;right:0;top:452px;font-size:40px;font-weight:700;opacity:0;text-shadow:0 3px 8px #000}#dia .vk.om .lab{opacity:1;animation:dop .4s cubic-bezier(.3,1.8,.5,1)}
 #dia .vk .pp{position:absolute;left:65px;top:530px;width:200px;transform-origin:50% 100%}#dia .vk .pp img{width:100%;display:block;animation:dwieb .9s infinite alternate ease-in-out;transform-origin:50% 100%}#dia .vk.bang .pp img{animation:dtril .07s infinite alternate}#dia .vk.weg .pp{animation:dvalt 1.25s cubic-bezier(.5,0,.9,.6) forwards}@keyframes dvalt{0%{transform:none}28%{transform:translateY(-34px) scaleX(1.1)}34%{transform:translateY(-34px)}100%{transform:translateY(620px) rotate(260deg) scale(.5)}}
 #dia .vk .lk{position:absolute;left:15px;top:716px;width:300px;height:26px}#dia .vk .lk i{position:absolute;top:0;width:150px;height:26px;background:linear-gradient(#e9b266,#8a5227);border:3px solid #4a230c;transition:transform .22s}#dia .vk .lk i:first-child{left:0;transform-origin:0 50%}#dia .vk .lk i:last-child{right:0;transform-origin:100% 50%}#dia .vk.weg .lk i:first-child{transform:rotate(86deg)}#dia .vk.weg .lk i:last-child{transform:rotate(-86deg)}#dia .vk .nm{position:absolute;left:-20px;right:-20px;top:760px;font-size:34px;font-weight:700}#dia .vk .nm span{background:var(--c);border-radius:99px;padding:4px 22px;border:3px solid #fff;white-space:nowrap}#dia .vk.weg{opacity:.8}#dia .vk.weg .nm{opacity:.5}
 #dia .vk.win .pp img{animation:dhup .3s infinite alternate}#dia .conf{width:16px;height:28px;top:-60px;animation:dconf var(--t) var(--d) linear infinite}@keyframes dconf{to{transform:translate(var(--x),1040px) rotate(900deg)}}
@@ -264,8 +264,8 @@ body:has(#mini.aan) #tst{top:auto;bottom:calc(130px + 3vh);left:18px;right:auto;
 #dia .ab{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 34%,#ffffff12 0 9deg,#0000 9deg 18deg),radial-gradient(circle at 50% 34%,var(--c),var(--c2) 45%,#120726 90%)}
 #dia .as,#dia .ak{position:absolute;left:60vw;top:60vh;width:1600px;height:900px}#dia .ak{height:0}#dia .ak .ai{position:absolute;left:110px;top:66px;animation:dslam .5s .15s both}#dia .ak h2{position:absolute;left:270px;right:40px;top:58px;text-align:left;font-family:Bungee,Fredoka,sans-serif;font-size:104px;line-height:1.05;text-shadow:0 8px 0 #0007;animation:dslam .5s .25s both}#dia .ak p{position:absolute;left:274px;right:40px;top:172px;text-align:left;font-size:42px;font-weight:700;color:#fff6c8;text-shadow:0 3px 8px #0009;animation:dop .5s .6s both}
 #dia .ln{position:absolute;left:-60vw;right:-60vw;height:128px;margin-top:-28px;background:linear-gradient(#0000,var(--c)) , #1a0f33;opacity:.93;border-bottom:7px dashed #fff9;box-sizing:border-box}#dia .ln span{position:absolute;left:calc(60vw + 14px);bottom:4px;font-size:25px;font-weight:700;opacity:.9;text-shadow:0 2px 4px #000}
-#dia .ac{position:absolute;left:-70px;top:-46px;width:140px;height:140px;z-index:2}#dia .ac .im,#dia .ac .on{position:absolute;inset:0}#dia .ac .im{z-index:1;transform-origin:50% 62%}#dia .ac .im img{width:140px;height:140px;object-fit:contain;filter:drop-shadow(0 6px 5px #0008)}#dia .ac .on{left:-40px;top:-40px;width:220px;display:grid;justify-content:center}#dia .ac .bv{position:absolute;right:-26px;top:-14px;z-index:3}#dia .ac em{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);z-index:3;font-style:normal;font-size:30px;font-weight:700;background:var(--c);border:4px solid #fff;border-radius:99px;min-width:60px;line-height:1.25}#dia .ac em.nw{animation:rnw .5s}@keyframes rnw{40%{transform:translateX(-50%) scale(1.8)}}
-#dia .ac u{position:absolute;left:118px;top:-22px;z-index:5;text-decoration:none;font-size:74px;font-weight:700;-webkit-text-stroke:10px #140826;paint-order:stroke;animation:rplus 1.6s cubic-bezier(.2,1.6,.4,1) both}#dia .ac u.p{color:#6dff9c}#dia .ac u.m{color:#ff6b78}@keyframes rplus{0%{transform:translateY(40px) scale(0)}35%,100%{transform:none}}
+#dia .as .ac{position:absolute;left:-70px;top:-46px;width:140px;height:140px;z-index:2}#dia .as .ac .im,#dia .as .ac .on{position:absolute;inset:0}#dia .as .ac .im{z-index:1;transform-origin:50% 62%}#dia .as .ac .im img{width:140px;height:140px;object-fit:contain;filter:drop-shadow(0 6px 5px #0008)}#dia .as .ac .on{left:-40px;top:-40px;width:220px;display:grid;justify-content:center}#dia .as .ac .bv{position:absolute;right:-26px;top:-14px;z-index:3}#dia .as .ac em{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);z-index:3;font-style:normal;font-size:30px;font-weight:700;background:var(--c);border:4px solid #fff;border-radius:99px;min-width:60px;line-height:1.25}#dia .as .ac em.nw{animation:rnw .5s}@keyframes rnw{40%{transform:translateX(-50%) scale(1.8)}}
+#dia .as .ac u{position:absolute;left:118px;top:-22px;z-index:5;text-decoration:none;font-size:74px;font-weight:700;-webkit-text-stroke:10px #140826;paint-order:stroke;animation:rplus 1.6s cubic-bezier(.2,1.6,.4,1) both}#dia .as .ac u.p{color:#6dff9c}#dia .as .ac u.m{color:#ff6b78}@keyframes rplus{0%{transform:translateY(40px) scale(0)}35%,100%{transform:none}}
 #dia .fxo>*,#dia .fxb>*{position:absolute}#dia .fxb{position:absolute;inset:0;z-index:4;pointer-events:none}#dia .stf{width:54px;height:54px;border-radius:50%;background:#fff5dc;animation:rstf .8s forwards ease-out}@keyframes rstf{from{opacity:.85;transform:scale(.3)}to{opacity:0;transform:translate(-50px,-40px) scale(1.7)}}
 #dia .prd path{transform-box:fill-box}#dia .ren .prd .b1{animation:rbn .2s infinite alternate;transform-origin:50% 0}#dia .ren .prd .b2{animation:rbn .2s infinite alternate-reverse;transform-origin:50% 0}@keyframes rbn{from{transform:rotate(-34deg)}to{transform:rotate(34deg)}}#dia .om .prd{transform:scaleX(-1)}
 #dia .rkt .on{left:-70px;top:-26px;width:280px}#dia .vlam{opacity:0;transform-box:fill-box;transform-origin:100% 50%}#dia .aan .vlam{opacity:1;animation:rvl .09s infinite alternate}@keyframes rvl{from{transform:scaleX(.7)}to{transform:scaleX(1.35)}}#dia .str{position:absolute;right:-60vw;height:7px;border-radius:9px;background:linear-gradient(90deg,#fff,#fff0);animation:rstr .42s var(--d) linear 3 both}@keyframes rstr{from{transform:translateX(0)}to{transform:translateX(-240vw)}}
@@ -2633,7 +2633,7 @@ LAPTOP
   K.aantal(team)  -> hoeveel telefoons van dit team nu echt online zijn (meer dan 1 per team mag)
   K.stop()
 TELEFOON
-  const T = Koppeling.telefoon({ id, team, staat:s=>{...tekenen...}, status:x=>{ x = 'zoekt' | 'ok' | 'kwijt' | 'dubbel' } });
+  const T = Koppeling.telefoon({ id, team, staat:s=>{...tekenen...}, status:x=>{ x = 'zoekt' | 'ok' | 'kwijt' | 'dubbel' | 'vast-dienst' | 'vast-lijn' | 'vast-laptop' } });
   T.stuur({t:'ans', v:'B', vraag:7})  -> wordt bewaard en opnieuw gestuurd tot de laptop het heeft (max 20 s). Geef het vraagnummer mee en laat
                                          de laptop antwoorden op een oude vraag weigeren.
   T.hier()        -> na 'dubbel': dit tabblad weer gebruiken
@@ -2645,6 +2645,8 @@ GELUID (laptop)
   Geluid.stil(true/false)        dempt alles, ook clips;  Geluid.herstel() = noodknop */
 const Koppeling = (() => {
   const LIB = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+  /* precies de standaard van PeerJS, met alleen TURN over TCP erbij: werkt soms nog als de wifi rechtstreeks verkeer of UDP tegenhoudt */
+  const ICE = { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478', 'turn:eu-0.turn.peerjs.com:3478?transport=tcp'], username: 'peerjs', credential: 'peerjsp' }], sdpSemantics: 'unified-plan' } };
   let lp = null;
   const lib = () => window.Peer ? Promise.resolve() : lp || (lp = new Promise((ok, no) => {
     const e = document.createElement('script'); e.src = LIB; e.onload = ok;
@@ -2667,7 +2669,7 @@ const Koppeling = (() => {
       if (peer && !peer.destroyed && !peer.disconnected) return plan();
       lib().then(() => {
         if (uit) return;
-        const p = peer = new Peer(o.id);
+        const p = peer = new Peer(o.id, ICE);
         p.on('open', () => { wacht = 1000; meld(); });
         p.on('connection', c => c.on('data', d => { if (d && typeof d === 'object') lees(c, d); }));
         p.on('disconnected', plan); p.on('close', plan); p.on('error', plan);
@@ -2709,19 +2711,19 @@ const Koppeling = (() => {
   function telefoon(o) {
     let tel; try { tel = localStorage.getItem('kop-tel'); if (!tel) localStorage.setItem('kop-tel', tel = rid()); } catch (e) { tel = rid(); }
     const tab = rid(), rij = [];
-    let peer = null, conn = null, ok = false, rx = 0, nr = -1, sinds = 0, mis = 0, volgende = 0, tik = Date.now(), proef = 0, weg = false, st = '', wl = null;
+    let peer = null, conn = null, ok = false, rx = 0, nr = -1, sinds = 0, mis = 0, volgende = 0, tik = Date.now(), proef = 0, stap = '', weg = false, st = '', wl = null;
     const status = s => { if (s !== st) { st = s; o.status(s); } };
     function opruimen() { ok = false; const p = peer, c = conn; peer = conn = null; dicht(c); if (p) try { p.destroy(); } catch (e) {} }
     /* elke poging is helemaal vers en heeft een tijdslimiet: precies wat herladen ook deed */
     function poging() {
-      opruimen(); sinds = Date.now(); proef = 0; const mijn = sinds;
+      opruimen(); sinds = Date.now(); proef = 0; stap = 'dienst'; const mijn = sinds;
       lib().then(() => {
         if (sinds !== mijn || weg || peer) return;
-        const p = peer = new Peer();
+        const p = peer = new Peer(ICE);
         const fout = () => { if (p === peer && !ok) mislukt(); };
-        p.on('error', fout);
+        p.on('error', e => { if (p === peer && e && e.type === 'peer-unavailable') stap = 'laptop'; fout(); });
         p.on('open', () => {
-          if (p !== peer || conn) return;
+          if (p !== peer || conn) return; stap = 'lijn';
           const c = conn = p.connect(o.id, { reliable: true }); if (!c) return fout();
           c.on('open', () => zend(c, { k: 'hoi', tel, tab, team: o.team }));
           c.on('data', d => { if (c === conn) lees(d); });
@@ -2731,8 +2733,10 @@ const Koppeling = (() => {
       }).catch(() => { if (sinds === mijn) mislukt(); });
     }
     function mislukt() {
-      if (weg) return; const had = ok; opruimen(); sinds = 0; if (nr >= 0) status('kwijt');
-      mis = had ? 0 : mis + 1; volgende = Date.now() + (had ? 100 : Math.min(500 * mis, 3000));
+      if (weg) return; const had = ok; opruimen(); sinds = 0; mis = had ? 0 : mis + 1;
+      /* zeg waar het vastloopt, dan weet de host wat hij moet doen */
+      if (mis > 0 && stap) status('vast-' + stap); else if (nr >= 0) status('kwijt');
+      volgende = Date.now() + (had ? 100 : Math.min(500 * mis, 3000));
     }
     function lees(d) {
       rx = Date.now(); proef = 0;
@@ -2749,7 +2753,7 @@ const Koppeling = (() => {
     setInterval(() => {
       if (weg) return; const n = Date.now(), gat = n - tik; tik = n; if (gat > 3000) { rx = n; if (sinds && !ok) sinds = n; return terug(); }
       if (ok) { if (proef && n - proef > 1500 || n - rx > 6000) return mislukt(); if (n - pt > 1900) { pt = n; zend(conn, { k: 'ping', nr }); } leeg(); }
-      else if (sinds ? n - sinds > 7000 : n >= volgende) { if (sinds) mislukt(); else poging(); }
+      else if (sinds ? n - sinds > [7000, 12000, 18000][Math.min(mis, 2)] : n >= volgende) { if (sinds) mislukt(); else poging(); }
     }, 250);
     status('zoekt'); poging();
     return { stuur(d) { rij.push({ i: rid(), d, t: Date.now(), z: 0 }); leeg(); }, hier() { weg = false; status('zoekt'); poging(); } };
@@ -3247,7 +3251,7 @@ function mkPad(host,klaar,tekst='Verstuur tekening'){host.innerHTML=`<canvas cla
   if(d.u){L.pop();alles()}if(d.ok2){if(!L.length)return toast('Teken eerst iets');b.disabled=true;b.textContent='Versturen…';if(klaar(data())===false){b.disabled=false;b.textContent=tekst;return}/* tekening blijft staan als het niet aankomt */setTimeout(()=>{if(b.isConnected){b.disabled=false;b.textContent='Nog eens versturen'}},9000)}};
  return{data,vol:()=>L.length>0}}
 function telefoon(){let pad=null,padV=-1,padB=false,bodG='';document.body.classList.add('tel');$('spel').remove();const P=$('ph'),host=PH[2]==='h',team=host?'h':+PH[2];let S=null,sleutel='',klik=0,net='',hsid=-1;
- const status=x=>{net=x;const n=$('net');n.style.display=x==='ok'?'none':'block';n.innerHTML=x==='dubbel'?'Dit spel staat al open in een ander tabblad. <button id="hier">Hier verder</button>':x==='kwijt'?'Verbinding kwijt, even opnieuw verbinden…':'Verbinden met het spel…';if(x==='dubbel')$('hier').onclick=()=>T.hier()};
+ const status=x=>{net=x;const n=$('net');n.style.display=x==='ok'?'none':'block';n.innerHTML=x==='dubbel'?'Dit spel staat al open in een ander tabblad. <button id="hier">Hier verder</button>':x==='vast-laptop'?'Het spel is niet gevonden. Staat het open op de laptop? Scan anders de QR-code opnieuw.':/^vast/.test(x)?'Deze wifi houdt de verbinding tegen. <b>Zet wifi uit</b> en gebruik 4G/5G. Lukt dat niet, open de link dan in Chrome.':x==='kwijt'?'Verbinding kwijt, even opnieuw verbinden…':'Verbinden met het spel…';if(x==='dubbel')$('hier').onclick=()=>T.hier()};
  const T=Koppeling.telefoon({id:'tik-race-'+PH[1],team,staat:s=>{S=s;teken()},status});
  P.innerHTML='<h1>🐎 Paardenrace</h1><p>Even verbinden…</p>';
  const tril=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
@@ -3568,7 +3572,7 @@ const puScene=(titel,tekst,art)=>({kl:'pow',h:()=>`<div class="stral"></div><div
 const chipsH=f=>[0,1,2,3].map(j=>`<span class="${f(j)?'j':''}" style="--c:${KL[j]}">${esc(G.teams[j].n)}${f(j)?' ✓':''}</span>`).join('');
 /* onthulling op valluiken: laagste valt, een na laagste valt, spanning tussen de laatste twee, winnaar */
 const CAP={2:{s:'Wie was er het gierigst?',l:n=>`Te gierig, ${n}. <b>Weg ermee!</b>`,m:'Nog eentje eruit...',d:'Nog twee over. Wie bood het meest?',w:n=>`Hoogste bod: <b>${n}!</b>`},3:{s:'Wie zat er het verst naast?',l:n=>`Klokkijken is lastig, ${n}. <b>Doei!</b>`,m:'Nog eentje eruit...',d:'Nog twee over. Wie zat het dichtst bij 1 minuut?',w:n=>`Levende stopwatch: <b>${n}!</b>`}};
-const onthulScene={kl:'val',h(){const t=TRV();return`${[-440,1580].map(x=>`<div class="gord" style="left:${x}px"></div>`).join('')}${[0,1,2,3].map(j=>{const b=t.bod[j]||{};return`<div class="vk" id="vk${j}" style="--c:${KL[j]};left:${95+j*360}px"><div class="spot"></div><div class="kt"><div class="vr">?</div><div class="ac">${t.n===2?b.v?`<img src="${b.v}" alt="">`:`<span>${b.g??'–'}</span>`:`<span>${waarde(j)==='geen tijd'?'?':waarde(j)}</span>`}</div></div><div class="lab">${t.n===2?waarde(j):naastT(j)}</div><div class="pp">${mannetje(j)}</div><div class="lk"><i></i><i></i></div><div class="nm"><span>${esc(G.teams[j].n)}</span></div></div>`}).join('')}<div class="capt" id="cap"></div>`},
+const onthulScene={kl:'val',h(){const t=TRV();return`${[-440,1580].map(x=>`<div class="gord" style="left:${x}px"></div>`).join('')}${[0,1,2,3].map(j=>{const b=t.bod[j]||{};return`<div class="vk" id="vk${j}" style="--c:${KL[j]};left:${95+j*360}px"><div class="spot"></div><div class="kt"><div class="vr">?</div><div class="ac">${t.n===2?b.v?`<img src="${b.v}" alt="">`:`<span style="font-size:150px">${b.g??'–'}</span>`:`<span>${waarde(j)==='geen tijd'?'?':waarde(j)}</span>`}</div></div><div class="lab">${t.n===2?waarde(j):naastT(j)}</div><div class="pp">${mannetje(j)}</div><div class="lk"><i></i><i></i></div><div class="nm"><span>${esc(G.teams[j].n)}</span></div></div>`}).join('')}<div class="capt" id="cap"></div>`},
  na(){const L=trOrde(),C=CAP[TRV().n],nm=j=>esc(G.teams[j].n),vk=j=>$('vk'+j),cap=h=>{const c=$('cap');c.innerHTML=h;c.style.animation='none';void c.offsetWidth;c.style.animation='dop .4s cubic-bezier(.3,1.7,.5,1)'},spot=(...a)=>[0,1,2,3].forEach(j=>vk(j).classList.toggle('aan',a.includes(j)));
   const zoek=(t,d,uit,doel)=>{/* spot springt heen en weer en blijft op het doel staan */let q=0,i=0;while(q<d){const j=uit[i++%uit.length];later(t+q,()=>{spot(j);snd(s=>s.n(500+i%3*90,0,.06,.05,'square'))});q+=110+q*.09}later(t+d,()=>spot(doel))};
   cap(C.s);snd(s=>{s.roffel(.2,3.2,.2)});zoek(700,2500,L,L[0]);later(3500,()=>{vk(L[0]).classList.add('om','bang');snd(s=>{s.klop(0);s.womp(.25)});});later(4700,()=>cap(C.l(nm(L[0]))));later(5900,()=>{vk(L[0]).classList.add('weg');snd(s=>{s.klop(0);s.gil(.12)})});
